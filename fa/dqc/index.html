@@ -310,11 +310,11 @@ footer{background:var(--escuro);padding:32px 0;color:#B9BCC6;font-size:14px;marg
   </div>
 </div>
 
-<!-- ===================== RETROSPECTIVA 2026 (13/12/2026) ===================== -->
+<!-- ===================== RETROSPECTIVA (todos os anos; números lidos do banco, 14/12/2026) ===================== -->
 <div class="wrap">
-  <a class="retro-faixa" id="btn-retro" href="/fa/dqc/retrospectiva-2026/">
+  <a class="retro-faixa" id="btn-retro" href="/fa/dqc/retrospectiva/">
     <span class="retro-selo">Novo</span>
-    <span><b>Retrospectiva 2026 do DQC.</b> 15 episódios, quase 40 horas de conversa e quem mais falou no ano.</span>
+    <span><b>Retrospectiva do DQC em números.</b> <span id="retro-txt">Todos os anos, mês a mês.</span></span>
     <span class="retro-seta">Ver os números →</span>
   </a>
 </div>
@@ -651,6 +651,22 @@ const API  = "https://receptor-transcricao.onrender.com";
   })();
   (function(){ const r = document.getElementById("btn-retro");
     if (r) r.addEventListener("click", function(){ evento("clique", "retro"); }); })();
+  /* a faixa da Retrospectiva lê os números do banco (14/12/2026): episódios, horas,
+     palavras e os anos cobertos. Se o servidor não responder, fica o texto fixo. */
+  (function(){
+    const alvo = document.getElementById("retro-txt"); if (!alvo) return;
+    fetch(API + "/publico/fa/" + SLUG + "/retrospectiva")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        const t = d && d.total; if (!t || !t.episodios) return;
+        const n = function(x){ return Number(x || 0).toLocaleString("pt-BR"); };
+        const horas = Math.round(Number(t.segundos || 0) / 3600);
+        const a1 = String(t.primeiro || "").slice(0, 4), a2 = String(t.ultimo || "").slice(0, 4);
+        const quando = (a1 && a2) ? (a1 === a2 ? " em " + a1 : ", de " + a1 + " a " + a2) : "";
+        alvo.textContent = n(t.episodios) + " episódios, " + n(horas) + " horas de conversa e " +
+          n(t.palavras) + " palavras faladas" + quando + ". Ano a ano, mês a mês.";
+      }).catch(function(){});
+  })();
   ["btn-topo", "btn-quiz", "btn-testar", "btn-assinar", "btn-demo"].forEach(function(id){
     const b = document.getElementById(id); if (!b) return;
     b.href = APP + "&origem=" + (ORIGEM || "pagina");
