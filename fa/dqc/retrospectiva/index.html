@@ -478,12 +478,12 @@ footer a{color:#8FD4F5}
       li.appendChild(el("span", "nome", f.nome));
       var pct = el("span", "pct", Math.round(f.pct) + "%");
       pct.appendChild(document.createTextNode(" "));
-      pct.appendChild(el("small", "", plural(f.palavras, "palavra", "palavras")));
+      pct.appendChild(el("small", "", "em " + plural(f.episodios, "episódio", "episódios")));
       li.appendChild(pct);
       var barra = el("span", "barra"); barra.setAttribute("aria-hidden", "true");
       var i = el("i"); i.style.setProperty("--p", Math.max(2, (f.palavras / topo) * 100).toFixed(1) + "%");
       barra.appendChild(i); li.appendChild(barra);
-      li.title = f.nome + ": " + plural(f.palavras, "palavra", "palavras") + " em " + plural(f.episodios, "episódio", "episódios");
+      li.title = f.nome + ": " + Math.round(f.pct) + "% da fala, em " + plural(f.episodios, "episódio", "episódios");
       ol.appendChild(li);
     });
     return ol;
