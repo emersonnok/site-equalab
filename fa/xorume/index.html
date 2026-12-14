@@ -219,6 +219,13 @@ footer{background:var(--escuro);padding:32px 0;color:#B9BCC6;font-size:14px;marg
   .qv-form{flex-direction:column}
   .qv-acoes .btn{width:100%;text-align:center}
 }
+/* ---- Faixa da Retrospectiva (14/12/2026) ---- */
+.retro-faixa{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 20px;border-radius:14px;border:1px solid var(--borda);background:linear-gradient(90deg,rgba(41,168,224,.10),rgba(91,79,192,.10),rgba(200,30,130,.10));color:var(--texto);font-size:15px}
+.retro-faixa:hover{border-color:var(--azul)}
+.retro-faixa b{color:var(--grafite)}
+.retro-selo{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--magenta);border-radius:999px;padding:3px 10px}
+.retro-seta{margin-left:auto;color:var(--azul);font-weight:600;white-space:nowrap}
+@media(max-width:560px){ .retro-seta{margin-left:0} }
 </style>
 </head>
 <body>
@@ -288,6 +295,15 @@ footer{background:var(--escuro);padding:32px 0;color:#B9BCC6;font-size:14px;marg
   </div>
 </div>
 
+
+<!-- ===================== RETROSPECTIVA (14/12/2026) ===================== -->
+<div class="wrap">
+  <a class="retro-faixa" id="btn-retro" href="/fa/xorume/retrospectiva/">
+    <span class="retro-selo">Novo</span>
+    <span><b>Retrospectiva do Xorume em números.</b> Todos os anos, mês a mês.</span>
+    <span class="retro-seta">Ver os números →</span>
+  </a>
+</div>
 
 <!-- ===================== QUANTAS VEZES (14/12/2026) =====================
      Contagem exata nas transcricoes, sem cadastro e sem IA (rota
@@ -523,6 +539,16 @@ const APP  = "https://app.equalab.com.br/?fa=" + SLUG;
 const API  = "https://receptor-transcricao.onrender.com";
 /* ========================================================= */
 (function(){
+  /* ---------- contador de cliques (14/12/2026) ----------
+     Igual ao do Confabulas: sem cookie, só "clicou em qual botão".
+     A seção Quantas vezes? e a faixa da Retrospectiva usam evento() e ORIGEM. */
+  const ORIGEM = (function(){ try { return (new URLSearchParams(location.search).get("origem") || "")
+      .toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); } catch (e) { return ""; } })();
+  function evento(tipo, botao){
+    try { fetch(API + "/publico/fa/" + SLUG + "/evento", { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo: tipo, botao: botao || "", origem: ORIGEM }) }).catch(function(){}); } catch (e) {}
+  }
   /* ---------- Quantas vezes? (14/12/2026) ----------
      Pergunta ao servidor quantas vezes a palavra foi dita. Sem login e sem IA.
      O texto que vem do servidor entra sempre por textContent (nunca innerHTML). */
@@ -588,6 +614,8 @@ const API  = "https://receptor-transcricao.onrender.com";
       c.addEventListener("click", function(){ campo.value = c.textContent; contar(c.textContent); });
     });
   })();
+  (function(){ const r = document.getElementById("btn-retro");
+    if (r) r.addEventListener("click", function(){ evento("clique", "retro"); }); })();
   ["btn-topo", "btn-quiz", "btn-testar", "btn-assinar", "btn-demo"].forEach(function(id){
     const b = document.getElementById(id); if (b) b.href = APP;
   });

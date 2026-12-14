@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrospectiva do Confabulas: todos os anos em números | Cortex</title>
+<meta name="description" content="Retrospectiva do Confabulas em números: episódios, horas de conversa, quem mais falou e as palavras de cada ano, mês a mês. Tirada das transcrições do acervo e atualizada sozinha quando entra episódio novo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://equalab.com.br/fa/confabulas/retrospectiva/">
+<meta property="og:title" content="Retrospectiva do Confabulas em números">
+<meta property="og:description" content="Todos os anos do Confabulas, mês a mês: episódios, horas de conversa, quem mais falou e as palavras de cada ano.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://equalab.com.br/fa/confabulas/retrospectiva/">
+<meta property="og:site_name" content="eQualab Cortex">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/10389271/10389271-1734561405553-a838cea9853b1.jpg">
+<meta property="og:image:alt" content="Capa do Confabulas">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1C1F26">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="144x144" href="/favicon-144.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#2B2F38; --branco:#343945; --borda:#434959;
+  --grafite:#F1F3F7; --texto:#D6DAE3; --fraco:#A6ACBB;
+  --azul:#4FC0F0; --violeta:#5B4FC0; --magenta:#C81E82;
+  --escuro:#1C1F26;
+  --grad:linear-gradient(90deg,#29A8E0,#5B4FC0,#C81E82);
+  --sombra:0 12px 32px rgba(0,0,0,.28);
+  /* escala de uma cor só (azul) para "mais ou menos horas" */
+  --q1:rgba(79,192,240,.22); --q2:rgba(79,192,240,.45); --q3:rgba(79,192,240,.72); --q4:#4FC0F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--escuro);color:var(--texto);font-family:Inter,system-ui,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,li{overflow-wrap:anywhere}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2;color:var(--grafite)}
+a{color:var(--azul);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:8px}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.oculto{display:none !important}
+
+/* ---------- topo do site ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(28,31,38,.94);border-bottom:1px solid #2f3440}
+.nav{display:flex;align-items:center;gap:16px;height:58px}
+.marca{display:flex;align-items:center;gap:9px;font-family:Poppins;font-weight:600;font-size:20px;color:var(--grafite);letter-spacing:-.5px}
+.marca svg{width:30px;height:30px}
+.marca b{color:var(--azul);font-weight:600}
+.nav nav{margin-left:auto}
+.nav nav a{color:var(--fraco);font-size:14px;font-weight:500;white-space:nowrap}
+.nav nav a:hover{color:var(--grafite)}
+main{flex:1;padding:20px 0 10px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit;text-align:center;transition:filter .18s,border-color .18s,color .18s}
+.btn-cta{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(91,79,192,.3)}
+.btn-cta:hover{filter:brightness(1.08)}
+.btn-ghost{border:1.5px solid var(--borda);color:var(--grafite);background:var(--branco)}
+.btn-ghost:hover{border-color:var(--azul);color:var(--azul)}
+.btn-zap{background:#1f9e55;color:#fff}
+.btn-zap:hover{filter:brightness(1.08)}
+
+/* ---------- carregando / erro ---------- */
+.aviso{text-align:center;padding:60px 10px;color:var(--fraco)}
+.aviso h1{font-size:22px;margin-bottom:8px}
+.aviso p{max-width:46ch;margin:0 auto 18px}
+.aviso .btn{margin:4px}
+
+/* ---------- cartões ---------- */
+.bloco{padding:12px 0}
+.cartao{position:relative;background:var(--fundo);border:1px solid var(--borda);border-radius:20px;padding:22px 16px;overflow:hidden;box-shadow:var(--sombra)}
+.cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#F06AB5;margin-bottom:6px}
+.cartao h2{font-size:clamp(22px,6vw,30px);margin-bottom:6px}
+.cartao h3{font-size:17px;margin:22px 0 10px}
+.lead{color:var(--fraco);font-size:15px;max-width:60ch}
+.nota{font-size:13px;color:var(--fraco);margin-top:10px;line-height:1.5}
+
+/* ---------- abertura ---------- */
+.abertura{text-align:center;padding:18px 0 8px}
+.capa{width:120px;height:120px;border-radius:22px;object-fit:cover;border:1px solid var(--borda);background:var(--branco);display:block;margin:0 auto 16px}
+.abertura h1{font-size:clamp(30px,8.5vw,48px);font-weight:700;letter-spacing:-.5px}
+.abertura h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.abertura .sub{margin:12px auto 0;font-size:16px;color:var(--fraco);max-width:52ch}
+
+/* ---------- números grandes ---------- */
+.grandes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px;text-align:left}
+.grande{background:var(--escuro);border:1px solid var(--borda);border-radius:16px;padding:14px}
+.grande b{display:block;font-family:Poppins;font-weight:700;color:var(--grafite);font-size:clamp(24px,7.4vw,38px);line-height:1.1;letter-spacing:-.5px}
+.grande span{display:block;color:var(--texto);font-size:14px;margin-top:4px}
+.grande small{display:block;color:var(--fraco);font-size:12.5px;margin-top:4px;line-height:1.4}
+
+/* ---------- grade ano x mês ---------- */
+.mapa{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;margin-top:16px}
+.mapa th{font-weight:500;color:var(--fraco);font-size:12px;text-align:center}
+.mapa thead th{padding-bottom:2px}
+.mapa thead th:first-child{width:40px}
+.mapa th[scope=row]{text-align:right;padding-right:5px;font-family:Poppins;font-weight:600;font-size:12px;white-space:nowrap}
+@media(min-width:560px){ .mapa thead th:first-child{width:52px} .mapa th[scope=row]{font-size:13.5px} }
+.mapa th[scope=row] a{color:var(--grafite)}
+.mapa th[scope=row] a:hover{color:var(--azul)}
+.mapa td{padding:0}
+.q{display:block;width:100%;max-width:38px;aspect-ratio:1;margin:0 auto;border-radius:5px;background:transparent;border:1px solid #3c4250}
+.q.n1{background:var(--q1);border-color:transparent}
+.q.n2{background:var(--q2);border-color:transparent}
+.q.n3{background:var(--q3);border-color:transparent}
+.q.n4{background:var(--q4);border-color:transparent}
+.legenda{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--fraco)}
+.legenda .esc{display:flex;align-items:center;gap:4px}
+.legenda .q{width:16px;height:16px;max-width:none;margin:0}
+.mes-l{display:none}
+@media(min-width:560px){ .mes-l{display:inline} .mes-i{display:none} }
+
+/* ---------- atalhos de ano ---------- */
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.atalhos a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--borda);background:var(--fundo);color:var(--grafite);font-weight:600;font-size:14px}
+.atalhos a:hover{border-color:var(--azul);color:var(--azul)}
+
+/* ---------- cartão do ano ---------- */
+.ano{scroll-margin-top:70px}
+.ano h2{font-size:clamp(28px,8vw,40px)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.mini div{background:var(--escuro);border:1px solid var(--borda);border-radius:14px;padding:10px 12px}
+.mini b{display:block;font-family:Poppins;font-weight:700;color:var(--grafite);font-size:21px;line-height:1.15}
+.mini span{display:block;font-size:13px;color:var(--fraco)}
+@media(min-width:620px){ .mini{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
+.barras{list-style:none;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:8px}
+.barras li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.barras .ep{font-size:11.5px;color:var(--grafite);font-weight:600;line-height:1.2;margin-bottom:3px}
+.barras .col{width:100%;max-width:30px;height:var(--h);min-height:4px;border-radius:5px 5px 2px 2px;background:var(--q3);transform-origin:bottom;transition:transform .7s ease}
+.barras li.topo .col{background:var(--grad)}
+.barras li.zero .col{background:transparent;border:1px dashed #555c6d;height:4px;min-height:0}
+.barras .m{font-size:11px;color:var(--fraco);margin-top:5px}
+.js-anim .barras .col{transform:scaleY(0)}
+.js-anim .vis .barras .col{transform:scaleY(1)}
+
+.ranking{list-style:none;display:flex;flex-direction:column;gap:12px}
+.ranking li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.ranking .nome{font-weight:600;color:var(--grafite);font-size:15px}
+.ranking .pct{font-family:Poppins;font-weight:700;color:var(--grafite);font-size:16px;text-align:right;white-space:nowrap}
+.ranking .pct small{font-family:Inter;font-weight:400;color:var(--fraco);font-size:12.5px;margin-left:6px}
+.ranking .barra{grid-column:1 / -1;height:8px;border-radius:8px;background:var(--escuro);overflow:hidden}
+.ranking .barra i{display:block;height:100%;width:var(--p);border-radius:8px;background:var(--grad)}
+
+.palavras{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.palavras li{background:var(--escuro);border:1px solid var(--borda);border-radius:12px;padding:6px 12px;display:flex;align-items:baseline;gap:7px}
+.palavras b{font-family:Poppins;color:var(--grafite);font-weight:600;font-size:16px}
+.palavras span{font-size:12.5px;color:var(--fraco);white-space:nowrap}
+.palavras li:first-child{border-color:#5b4fc0;background:linear-gradient(135deg,#5b4fc033,#c81e8226)}
+
+.fatos{display:grid;gap:10px;margin-top:22px}
+.fato{background:var(--escuro);border:1px solid var(--borda);border-radius:14px;padding:14px}
+.fato .rot{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--azul);font-weight:700}
+.fato b{display:block;font-family:Poppins;font-size:22px;color:var(--grafite);line-height:1.2;margin-top:2px}
+.fato span{display:block;color:var(--texto);font-size:14.5px;margin-top:2px}
+.fato small{display:block;color:var(--fraco);font-size:13px}
+@media(min-width:620px){ .fatos{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ---------- chamada ---------- */
+.final{background:linear-gradient(135deg,#5b4fc02e,#c81e821f),var(--fundo);border-color:#5b4fc066}
+.acoes{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.compartilhar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.compartilhar .btn{font-size:14.5px;padding:0 10px}
+.aviso-copia{min-height:20px;font-size:13.5px;color:#7BE2B0;margin-top:8px}
+@media(min-width:620px){ .acoes{flex-direction:row;flex-wrap:wrap} .acoes .btn{flex:1 1 220px} .cartao{padding:30px 30px} }
+
+footer{background:#16181e;padding:24px 0 28px;color:#B9BCC6;font-size:13.5px;margin-top:24px}
+footer p{max-width:70ch;line-height:1.55}
+footer .links{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
+footer a{color:#8FD4F5}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .barras .col,.js-anim .barras .col{transition:none;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     RETROSPECTIVA DE TODOS OS ANOS (14/12/2026)
+     Gerada por noite/scripts/gera_retro.py: não edite este arquivo à mão,
+     mude o modelo no gerador e rode de novo.
+     Os números vêm do servidor na hora (rota /publico/fa/<slug>/retrospectiva,
+     função do banco public.retrospectiva_dados). Tudo o que vem do servidor
+     entra por textContent, nunca por innerHTML.
+     ========================================================================== -->
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="/" aria-label="Cortex, página inicial">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <circle cx="235" cy="330" r="140" fill="none" stroke="#F1F3F7" stroke-width="32"/>
+        <g transform="rotate(40 235 330)">
+          <rect x="187" y="168" width="96" height="70" fill="#1C1F26"/>
+          <line x1="173" y1="205" x2="173" y2="105" stroke="#F1F3F7" stroke-width="32" stroke-linecap="round"/>
+          <line x1="297" y1="205" x2="297" y2="105" stroke="#F1F3F7" stroke-width="32" stroke-linecap="round"/>
+          <line x1="150" y1="88" x2="320" y2="88" stroke="#F1F3F7" stroke-width="34" stroke-linecap="round"/>
+        </g>
+        <g>
+          <rect x="121" y="295" width="24" height="70"  rx="12" fill="#29A8E0"/>
+          <rect x="155" y="270" width="24" height="120" rx="12" fill="#4A6FD0"/>
+          <rect x="189" y="245" width="24" height="170" rx="12" fill="#5B4FC0"/>
+          <rect x="223" y="225" width="24" height="210" rx="12" fill="#833BAB"/>
+          <rect x="257" y="245" width="24" height="170" rx="12" fill="#A52C96"/>
+          <rect x="291" y="270" width="24" height="120" rx="12" fill="#C81E82"/>
+          <rect x="325" y="295" width="24" height="70"  rx="12" fill="#C81E82"/>
+        </g>
+        <circle cx="398" cy="112" r="14" fill="#5B4FC0"/>
+      </svg>
+      <span>Cortex<b>.</b></span>
+    </a>
+    <nav><a href="/fa/confabulas/?origem=retro">Pergunte ao Confabulas</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="aviso" id="carregando" role="status">
+      <p>Contando os episódios do Confabulas…</p>
+      <p><small>Na primeira visita do dia o servidor pode levar alguns segundos para acordar.</small></p>
+    </div>
+
+    <div class="aviso oculto" id="erro">
+      <h1>Não consegui carregar os números agora</h1>
+      <p id="erro-txt">Pode ser o servidor demorando para acordar. Tente de novo daqui a pouco.</p>
+      <button class="btn btn-cta" type="button" id="btn-tentar">Tentar de novo</button>
+      <a class="btn btn-ghost" href="/fa/confabulas/?origem=retro">Página do Confabulas</a>
+    </div>
+
+    <div class="oculto" id="conteudo">
+
+      <!-- 1. TOPO -->
+      <section class="abertura" aria-labelledby="titulo">
+        <img class="capa" src="https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/10389271/10389271-1734561405553-a838cea9853b1.jpg" alt="Capa do Confabulas" width="120" height="120">
+        <div class="kicker">Retrospectiva</div>
+        <h1 id="titulo">Retrospectiva do <span>Confabulas</span></h1>
+        <p class="sub" id="frase"></p>
+        <div class="grandes">
+          <div class="grande"><b id="n-eps"></b><span id="n-eps-rot">episódios</span></div>
+          <div class="grande"><b id="n-horas"></b><span id="n-horas-rot">horas de conversa</span></div>
+          <div class="grande"><b id="n-pal"></b><span>palavras faladas</span><small id="n-livros" class="oculto"></small></div>
+          <div class="grande"><b id="n-anos"></b><span id="n-anos-rot">anos com episódio</span></div>
+        </div>
+      </section>
+
+      <!-- 2. QUANDO TEVE EPISÓDIO -->
+      <section class="bloco" aria-labelledby="t-mapa">
+        <div class="cartao">
+          <div class="kicker">Mês a mês</div>
+          <h2 id="t-mapa">Quando teve episódio</h2>
+          <p class="lead">Cada quadrado é um mês. Quanto mais forte a cor, mais horas de episódio saíram naquele mês. Toque no ano para ver os detalhes.</p>
+          <table class="mapa" id="mapa">
+            <caption class="sr">Episódios e horas de conversa em cada mês, por ano</caption>
+            <thead><tr id="mapa-cab"><th scope="col"><span class="sr">Ano</span></th></tr></thead>
+            <tbody id="mapa-corpo"></tbody>
+          </table>
+          <div class="legenda" aria-hidden="true">
+            <span class="esc"><span class="q"></span> sem episódio</span>
+            <span class="esc">menos <span class="q n1"></span><span class="q n2"></span><span class="q n3"></span><span class="q n4"></span> mais horas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. UM CARTÃO POR ANO -->
+      <nav class="bloco" aria-labelledby="t-atalhos">
+        <h2 class="sr" id="t-atalhos">Pular para o ano</h2>
+        <div class="atalhos" id="atalhos"></div>
+      </nav>
+      <div id="anos"></div>
+
+      <!-- 4. ACERVO INTEIRO -->
+      <section class="bloco" aria-labelledby="t-acervo">
+        <div class="cartao">
+          <div class="kicker">Desde o começo</div>
+          <h2 id="t-acervo">O acervo inteiro</h2>
+          <p class="lead" id="acervo-lead"></p>
+          <div id="acervo-falantes-cx">
+            <h3>Quem mais falou</h3>
+            <ol class="ranking" id="acervo-falantes"></ol>
+            <p class="nota">A identificação de quem fala é automática e pode errar. A porcentagem é a fatia de cada um entre as pessoas desta lista.</p>
+          </div>
+          <div id="acervo-palavras-cx">
+            <h3>Palavras de sempre</h3>
+            <ol class="palavras" id="acervo-palavras"></ol>
+            <p class="nota">Palavras de quatro letras ou mais, sem as mais comuns da língua.</p>
+          </div>
+          <div class="fatos" id="acervo-fatos"></div>
+        </div>
+      </section>
+
+      <!-- 5. CHAMADA -->
+      <section class="bloco" aria-labelledby="t-final">
+        <div class="cartao final">
+          <div class="kicker">E agora?</div>
+          <h2 id="t-final">Lembrou de algum episódio?</h2>
+          <p class="lead">O acervo do Confabulas responde perguntas com o episódio, o minuto e quem falou.</p>
+          <div class="acoes">
+            <a class="btn btn-cta" id="btn-perguntar" href="https://app.equalab.com.br/?fa=confabulas&amp;origem=retro">Faça uma pergunta ao acervo</a>
+            <a class="btn btn-ghost" href="/fa/confabulas/?origem=retro">Página do Confabulas</a>
+          </div>
+          <h3>Manda para o grupo</h3>
+          <div class="compartilhar">
+            <a class="btn btn-zap" id="btn-whats" target="_blank" rel="noopener" href="https://wa.me/?text=Olha%20a%20retrospectiva%20do%20Confabulas%20em%20n%C3%BAmeros%3A%20https%3A%2F%2Fequalab.com.br%2Ffa%2Fconfabulas%2Fretrospectiva%2F">Mandar no WhatsApp</a>
+            <button class="btn btn-ghost" type="button" id="btn-copiar">Copiar o link</button>
+          </div>
+          <p class="aviso-copia" id="aviso-copia" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="rodape">Números tirados das transcrições dos episódios do Confabulas que estão no acervo do Cortex. Quem fala é indicado por reconhecimento automático de voz.</p>
+    <div class="links">
+      <a href="/fa/confabulas/?origem=retro">Página do Confabulas</a>
+      <a href="/termos/">Termos de Uso</a>
+      <a href="/privacidade/">Privacidade</a>
+      <span>© <span id="ano-atual">2026</span> eQualab</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SLUG = "confabulas";
+  var NOME = "Confabulas";
+  var API  = "https://receptor-transcricao.onrender.com";
+  var URL_PAGINA = "https://equalab.com.br/fa/" + SLUG + "/retrospectiva/";
+  var TEXTO_COMPARTILHAR = "Olha a retrospectiva do " + NOME + " em números: " + URL_PAGINA;
+  var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  var MES_CURTO = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var MES_LETRA = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+  var PALAVRAS_POR_LIVRO = 90000;
+  var $ = function(id){ return document.getElementById(id); };
+  var calmo = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  $("ano-atual").textContent = String(new Date().getFullYear());
+
+  /* contador sem cookie: só "abriu" e "clicou em qual botão" (igual à página do momento) */
+  function evento(tipo, botao){
+    try { fetch(API + "/publico/fa/" + SLUG + "/evento", { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo: tipo, botao: botao || "", origem: "retro" }) }).catch(function(){}); } catch (e) {}
+  }
+
+  /* ---------- pequenos ajudantes ---------- */
+  function num(v){ var x = Number(v); return isFinite(x) ? x : 0; }
+  function mil(v){ return num(v).toLocaleString("pt-BR"); }
+  function txt(v){ return (v === null || v === undefined) ? "" : String(v); }
+  function el(tag, classe, texto){
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto !== undefined && texto !== null) e.textContent = String(texto);
+    return e;
+  }
+  function plural(n, um, varios){ return mil(n) + " " + (num(n) === 1 ? um : varios); }
+  function dois(n){ return (n < 10 ? "0" : "") + n; }
+  /* 9576 segundos vira "2h40min"; 2700 vira "45min" */
+  function duracao(seg){
+    seg = Math.max(0, Math.round(num(seg)));
+    var h = Math.floor(seg / 3600), m = Math.round((seg % 3600) / 60);
+    if (m === 60) { h += 1; m = 0; }
+    if (h && m) return h + "h" + dois(m) + "min";
+    if (h) return h + "h";
+    return m + "min";
+  }
+  function dataBR(iso){
+    var s = txt(iso);
+    return /^\d{4}-\d{2}-\d{2}/.test(s) ? (s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4)) : "";
+  }
+  function mesAno(iso){
+    var s = txt(iso);
+    if (!/^\d{4}-\d{2}/.test(s)) return "";
+    var m = Number(s.slice(5, 7));
+    return (MESES[m - 1] || "") + " de " + s.slice(0, 4);
+  }
+  function decimal(v){ return num(v).toLocaleString("pt-BR", { maximumFractionDigits: v < 10 ? 1 : 0 }); }
+
+  /* ---------- 1. topo ---------- */
+  function montarTopo(d){
+    var t = d.total || {}, anos = d.anos || [];
+    var eps = num(t.episodios);
+    var de = mesAno(t.primeiro), ate = mesAno(t.ultimo);
+    var periodo = "";
+    if (de && ate) periodo = (de === ate) ? (", de " + de) : (", de " + de + " a " + ate);
+    var base = eps === 1 ? "Feita com o único episódio que já está no acervo" : ("Feita com os " + mil(eps) + " episódios que já estão no acervo");
+    $("frase").textContent = "Todos os anos, mês a mês. " + base + periodo + ". Atualiza sozinha quando entra episódio novo.";
+
+    $("n-eps").textContent = mil(eps);
+    $("n-eps-rot").textContent = eps === 1 ? "episódio" : "episódios";
+    var seg = num(t.segundos);
+    if (seg >= 3600) {
+      var h = Math.round(seg / 3600);
+      $("n-horas").textContent = mil(h);
+      $("n-horas-rot").textContent = h === 1 ? "hora de conversa" : "horas de conversa";
+    } else {
+      $("n-horas").textContent = duracao(seg);
+      $("n-horas-rot").textContent = "de conversa";
+    }
+    $("n-pal").textContent = mil(t.palavras);
+    var livros = num(t.palavras) / PALAVRAS_POR_LIVRO;
+    if (livros >= 1) {
+      $("n-livros").textContent = "Dá uns " + decimal(livros) + (livros < 2 ? " livro" : " livros") + ", contando 90 mil palavras por livro.";
+      $("n-livros").classList.remove("oculto");
+    }
+    $("n-anos").textContent = mil(anos.length);
+    $("n-anos-rot").textContent = anos.length === 1 ? "ano com episódio" : "anos com episódio";
+  }
+
+  /* ---------- 2. grade ano x mês ---------- */
+  function nivel(seg, max){
+    if (!(seg > 0) || !(max > 0)) return 0;
+    return Math.min(4, Math.max(1, Math.ceil((seg / max) * 4)));
+  }
+  function montarMapa(anos){
+    var cab = $("mapa-cab");
+    for (var i = 0; i < 12; i++) {
+      var th = el("th"); th.scope = "col";
+      th.appendChild(el("span", "mes-i", MES_LETRA[i])).setAttribute("aria-hidden", "true");
+      th.appendChild(el("span", "mes-l", MES_CURTO[i])).setAttribute("aria-hidden", "true");
+      th.appendChild(el("span", "sr", MESES[i]));
+      cab.appendChild(th);
+    }
+    var max = 0;
+    anos.forEach(function(a){ (a.meses || []).forEach(function(m){ max = Math.max(max, num(m.segundos)); }); });
+    var corpo = $("mapa-corpo");
+    anos.forEach(function(a){
+      var tr = el("tr"), th = el("th"); th.scope = "row";
+      var link = el("a", "", txt(a.ano)); link.href = "#ano-" + num(a.ano);
+      th.appendChild(link); tr.appendChild(th);
+      porMes(a).forEach(function(m, i){
+        var td = el("td"), eps = num(m.episodios), seg = num(m.segundos);
+        var desc = eps ? (plural(eps, "episódio", "episódios") + ", " + duracao(seg)) : "nenhum episódio";
+        td.title = MESES[i] + " de " + num(a.ano) + ": " + desc;
+        var q = el("span", "q" + (eps ? " n" + Math.max(1, nivel(seg, max)) : ""));
+        q.setAttribute("aria-hidden", "true");
+        td.appendChild(q);
+        td.appendChild(el("span", "sr", desc));
+        tr.appendChild(td);
+      });
+      corpo.appendChild(tr);
+    });
+  }
+  /* devolve sempre 12 meses, em ordem, mesmo que o servidor mande menos */
+  function porMes(a){
+    var lista = [];
+    for (var i = 0; i < 12; i++) lista.push({ mes: i + 1, episodios: 0, segundos: 0, palavras: 0 });
+    (a.meses || []).forEach(function(m){
+      var k = num(m.mes) - 1;
+      if (k >= 0 && k < 12) lista[k] = { mes: k + 1, episodios: num(m.episodios), segundos: num(m.segundos), palavras: num(m.palavras) };
+    });
+    return lista;
+  }
+
+  /* ---------- peças reaproveitadas ---------- */
+  function ranking(lista, quantos){
+    var base = 0;
+    (lista || []).forEach(function(f){ base += num(f.palavras); });
+    var ol = el("ol", "ranking");
+    if (!(base > 0)) return null;
+    var itens = (lista || []).slice(0, quantos).map(function(f){
+      return { nome: txt(f.nome), palavras: num(f.palavras), episodios: num(f.episodios), pct: (num(f.palavras) / base) * 100 };
+    }).filter(function(f){ return f.nome && f.pct >= 1; });
+    if (!itens.length) return null;
+    var topo = itens[0].palavras || 1;
+    itens.forEach(function(f){
+      var li = el("li");
+      li.appendChild(el("span", "nome", f.nome));
+      var pct = el("span", "pct", Math.round(f.pct) + "%");
+      pct.appendChild(document.createTextNode(" "));
+      pct.appendChild(el("small", "", plural(f.palavras, "palavra", "palavras")));
+      li.appendChild(pct);
+      var barra = el("span", "barra"); barra.setAttribute("aria-hidden", "true");
+      var i = el("i"); i.style.setProperty("--p", Math.max(2, (f.palavras / topo) * 100).toFixed(1) + "%");
+      barra.appendChild(i); li.appendChild(barra);
+      li.title = f.nome + ": " + plural(f.palavras, "palavra", "palavras") + " em " + plural(f.episodios, "episódio", "episódios");
+      ol.appendChild(li);
+    });
+    return ol;
+  }
+  function nuvem(lista, quantos){
+    var ol = el("ol", "palavras");
+    (lista || []).slice(0, quantos).forEach(function(p){
+      var palavra = txt(p.palavra);
+      if (!palavra) return;
+      var li = el("li");
+      li.appendChild(el("b", "", palavra));
+      li.appendChild(el("span", "", plural(p.vezes, "vez", "vezes")));
+      ol.appendChild(li);
+    });
+    return ol.children.length ? ol : null;
+  }
+  function fato(rotulo, grande, linha, pequeno){
+    var d = el("div", "fato");
+    d.appendChild(el("div", "rot", rotulo));
+    d.appendChild(el("b", "", grande));
+    if (linha) d.appendChild(el("span", "", linha));
+    if (pequeno) d.appendChild(el("small", "", pequeno));
+    return d;
+  }
+  function episodio(e){ return e && num(e.segundos) > 0 && txt(e.titulo) ? e : null; }
+
+  /* ---------- 3. cartão de cada ano ---------- */
+  function montarAno(a){
+    var ano = num(a.ano), eps = num(a.episodios), seg = num(a.segundos);
+    var meses = porMes(a);
+    var sec = el("section", "bloco ano");
+    sec.id = "ano-" + ano;
+    sec.setAttribute("aria-labelledby", "t-ano-" + ano);
+    var c = el("div", "cartao");
+    c.appendChild(el("div", "kicker", "Ano"));
+    var h2 = el("h2", "", String(ano)); h2.id = "t-ano-" + ano; c.appendChild(h2);
+    var ativos = meses.filter(function(m){ return m.episodios > 0; }).length;
+    /* No ano, a chave "palavras" é a lista de palavras do ano; o total de palavras
+       faladas do ano é a soma dos meses. */
+    var palavrasAno = 0;
+    meses.forEach(function(m){ palavrasAno += m.palavras; });
+    c.appendChild(el("p", "lead", plural(eps, "episódio", "episódios") + " em " + plural(ativos, "mês", "meses") + " com episódio."));
+
+    var mini = el("div", "mini");
+    [[mil(eps), eps === 1 ? "episódio" : "episódios"],
+     [duracao(seg), "de conversa"],
+     [mil(palavrasAno), "palavras faladas"],
+     [eps ? duracao(seg / eps) : "0min", "duração média"]].forEach(function(p){
+      var d = el("div"); d.appendChild(el("b", "", p[0])); d.appendChild(el("span", "", p[1])); mini.appendChild(d);
+    });
+    c.appendChild(mini);
+
+    /* gráfico de barras: altura = horas no mês; número em cima = episódios */
+    c.appendChild(el("h3", "", "Mês a mês"));
+    var maxSeg = 0, topoMes = -1;
+    meses.forEach(function(m, i){
+      if (m.segundos > maxSeg || (m.segundos === maxSeg && m.segundos > 0 && m.episodios > meses[topoMes].episodios)) { maxSeg = m.segundos; topoMes = i; }
+    });
+    var ol = el("ol", "barras");
+    ol.setAttribute("aria-label", "Horas de conversa e episódios por mês em " + ano);
+    meses.forEach(function(m, i){
+      var li = el("li");
+      var desc = m.episodios ? (plural(m.episodios, "episódio", "episódios") + ", " + duracao(m.segundos)) : "nenhum episódio";
+      li.title = MESES[i] + ": " + desc;
+      if (!m.episodios) li.className = "zero";
+      else {
+        if (i === topoMes) li.className = "topo";
+        li.style.setProperty("--h", Math.max(3, (m.segundos / (maxSeg || 1)) * 100).toFixed(1) + "%");
+      }
+      var rot = el("span", "ep", m.episodios ? mil(m.episodios) : ""); rot.setAttribute("aria-hidden", "true");
+      var col = el("span", "col"); col.setAttribute("aria-hidden", "true");
+      var mm = el("span", "m", MES_LETRA[i]); mm.setAttribute("aria-hidden", "true");
+      li.appendChild(rot); li.appendChild(col); li.appendChild(mm);
+      li.appendChild(el("span", "sr", MESES[i] + ": " + desc));
+      ol.appendChild(li);
+    });
+    c.appendChild(ol);
+    c.appendChild(el("p", "nota", "A altura da barra mostra as horas de conversa no mês. O número em cima é a quantidade de episódios."));
+
+    var rk = ranking(a.falantes, 6);
+    if (rk) {
+      c.appendChild(el("h3", "", "Quem mais falou"));
+      c.appendChild(rk);
+      c.appendChild(el("p", "nota", "A identificação de quem fala é automática e pode errar. A porcentagem é a fatia de cada um entre as pessoas desta lista."));
+    }
+    var nv = nuvem(a.palavras, 12);
+    if (nv) { c.appendChild(el("h3", "", "Palavras do ano")); c.appendChild(nv); }
+
+    var fatos = el("div", "fatos");
+    var longo = episodio(a.mais_longo);
+    if (longo) fatos.appendChild(fato(eps === 1 ? "O episódio do ano" : "Episódio mais longo", duracao(longo.segundos), txt(longo.titulo), dataBR(longo.data) ? "publicado em " + dataBR(longo.data) : ""));
+    if (topoMes >= 0 && ativos > 1) {
+      var tm = meses[topoMes];
+      fatos.appendChild(fato("Mês mais cheio", MESES[topoMes].charAt(0).toUpperCase() + MESES[topoMes].slice(1), duracao(tm.segundos) + " de conversa em " + plural(tm.episodios, "episódio", "episódios"), ""));
+    }
+    if (num(a.risadas) > 0) fatos.appendChild(fato("Risadas marcadas", mil(a.risadas), "vezes em que a transcrição anotou risada", ""));
+    if (fatos.children.length) c.appendChild(fatos);
+
+    sec.appendChild(c);
+    return sec;
+  }
+
+  /* ---------- 4. acervo inteiro ---------- */
+  function montarAcervo(d){
+    var t = d.total || {};
+    $("acervo-lead").textContent = "Somando " + plural(t.episodios, "episódio", "episódios") + ", " + duracao(t.segundos) + " de conversa.";
+    var rk = ranking(d.falantes, 10);
+    if (rk) $("acervo-falantes").replaceWith(rk); else $("acervo-falantes-cx").classList.add("oculto");
+    var nv = nuvem(d.palavras, 20);
+    if (nv) $("acervo-palavras").replaceWith(nv); else $("acervo-palavras-cx").classList.add("oculto");
+    var fatos = $("acervo-fatos");
+    var longo = episodio(t.mais_longo), curto = episodio(t.mais_curto);
+    if (longo) fatos.appendChild(fato("Episódio mais longo", duracao(longo.segundos), txt(longo.titulo), dataBR(longo.data) ? "publicado em " + dataBR(longo.data) : ""));
+    if (curto && num(t.episodios) > 1 && !(longo && txt(longo.titulo) === txt(curto.titulo) && num(longo.segundos) === num(curto.segundos)))
+      fatos.appendChild(fato("Episódio mais curto", duracao(curto.segundos), txt(curto.titulo), dataBR(curto.data) ? "publicado em " + dataBR(curto.data) : ""));
+    var ris = num(t.risadas), seg = num(t.segundos);
+    if (ris > 0) {
+      var cada = seg / ris, frase = "";
+      if (cada >= 1 && cada < 120) frase = "Uma a cada " + Math.round(cada) + " segundos de conversa.";
+      else if (cada >= 120 && cada < 7200) frase = "Uma a cada " + Math.round(cada / 60) + " minutos de conversa.";
+      fatos.appendChild(fato("Risadas marcadas", mil(ris), "vezes em que a transcrição anotou risada", frase));
+    }
+    if (!fatos.children.length) fatos.classList.add("oculto");
+  }
+
+  /* ---------- tudo junto ---------- */
+  function montar(d){
+    var anos = (d.anos || []).filter(function(a){ return a && num(a.ano) > 0; });
+    anos.sort(function(x, y){ return num(y.ano) - num(x.ano); });
+    d.anos = anos;
+    montarTopo(d);
+    if (anos.length) {
+      montarMapa(anos);
+      var atalhos = $("atalhos"), lugar = $("anos");
+      anos.forEach(function(a){
+        var link = el("a", "", String(num(a.ano))); link.href = "#ano-" + num(a.ano);
+        link.setAttribute("aria-label", "Ir para " + num(a.ano));
+        atalhos.appendChild(link);
+        lugar.appendChild(montarAno(a));
+      });
+      if (anos.length < 2) atalhos.parentNode.classList.add("oculto");
+    } else {
+      $("mapa").closest(".bloco").classList.add("oculto");
+      $("atalhos").parentNode.classList.add("oculto");
+    }
+    montarAcervo(d);
+    var sd = num(d.total && d.total.sem_data);
+    if (sd > 0) $("frase").textContent += " " + (sd === 1 ? "Um episódio está sem data e entra só no total." : mil(sd) + " episódios estão sem data e entram só no total.");
+    var quando = dataBR(d.gerado_em);
+    if (quando) $("rodape").textContent += " Números conferidos em " + quando + ".";
+    animar();
+  }
+
+  /* barras crescem quando aparecem na tela (só sem "reduzir movimento") */
+  function animar(){
+    var cartoes = document.querySelectorAll(".ano");
+    if (calmo || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-anim");
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    Array.prototype.forEach.call(cartoes, function(c){ io.observe(c); });
+  }
+
+  function mostrarErro(msg){
+    $("carregando").classList.add("oculto");
+    if (msg) $("erro-txt").textContent = msg;
+    $("erro").classList.remove("oculto");
+  }
+  var carregou = false;
+  function carregar(){
+    $("erro").classList.add("oculto");
+    $("carregando").classList.remove("oculto");
+    fetch(API + "/publico/fa/" + SLUG + "/retrospectiva").then(function(r){
+      if (!r.ok) throw new Error("http");
+      return r.json();
+    }).then(function(d){
+      if (!d || typeof d !== "object" || !d.total || !Array.isArray(d.anos)) throw new Error("formato");
+      if (!(num(d.total.episodios) > 0)) { mostrarErro("Ainda não há episódios do " + NOME + " no acervo. Volte daqui a pouco."); return; }
+      if (carregou) return;
+      carregou = true;
+      montar(d);
+      $("carregando").classList.add("oculto");
+      $("conteudo").classList.remove("oculto");
+      if (location.hash) { var alvo = document.getElementById(location.hash.slice(1)); if (alvo && alvo.scrollIntoView) alvo.scrollIntoView(); }
+    }).catch(function(){ mostrarErro(""); });
+  }
+  $("btn-tentar").addEventListener("click", carregar);
+
+  /* ---------- botões ---------- */
+  $("btn-perguntar").addEventListener("click", function(){ evento("clique", "retro_perguntar"); });
+  $("btn-whats").addEventListener("click", function(){ evento("clique", "retro_whats"); });
+  var aviso = $("aviso-copia");
+  function avisar(t){ aviso.textContent = t; setTimeout(function(){ aviso.textContent = ""; }, 3500); }
+  $("btn-copiar").addEventListener("click", function(){
+    evento("clique", "retro_copiar");
+    function reserva(){
+      var c = document.createElement("textarea"); c.value = TEXTO_COMPARTILHAR; c.setAttribute("readonly", "");
+      c.style.position = "fixed"; c.style.opacity = "0"; document.body.appendChild(c); c.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(c);
+      avisar(ok ? "Link copiado. Agora é só colar." : "Não deu para copiar. O link é " + URL_PAGINA);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(TEXTO_COMPARTILHAR).then(function(){ avisar("Link copiado. Agora é só colar."); }, reserva);
+    } else { reserva(); }
+  });
+
+  evento("clique", "retro_abriu");   /* "clique" e não "pagina": não mistura com as aberturas da página do podcast */
+  carregar();
+})();
+</script>
+</body>
+</html>
