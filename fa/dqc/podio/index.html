@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pódio do Quiz do DQC | Cortex</title>
+<meta name="description" content="Quem está na frente no quiz do DQC este mês. O ranking é pelo apelido e zera todo dia 1º.">
+<link rel="canonical" href="https://equalab.com.br/fa/dqc/podio/">
+<meta property="og:title" content="Quem está no pódio do Quiz do DQC?">
+<meta property="og:description" content="O ranking do mês do quiz do Desculpa Qualquer Coisa. Dá para entrar nele.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="eQualab Cortex">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://qvlzqwcbtdyttygxnmqw.supabase.co/storage/v1/object/public/logos/5138653968954665405.jpg">
+<meta property="og:image:alt" content="Capa do DQC, Desculpa Qualquer Coisa">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="144x144" href="/favicon-144.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#2B2F38; --branco:#343945; --borda:#434959;
+  --grafite:#F1F3F7; --texto:#D6DAE3; --fraco:#A6ACBB;
+  --azul:#4FC0F0; --violeta:#5B4FC0; --magenta:#C81E82;
+  --escuro:#1C1F26;
+  --grad:linear-gradient(90deg,#29A8E0,#5B4FC0,#C81E82);
+  --sombra:0 12px 32px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,sans-serif;line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,p{overflow-wrap:anywhere}
+h1,h2{font-family:Poppins,Inter,sans-serif;line-height:1.22;color:var(--grafite)}
+a{color:var(--azul);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px;width:100%}
+header{background:rgba(43,47,56,.94);border-bottom:1px solid var(--borda)}
+.nav{display:flex;align-items:center;gap:20px;height:62px}
+.marca{display:flex;align-items:center;gap:10px;font-family:Poppins;font-weight:600;font-size:21px;color:var(--grafite);letter-spacing:-.5px}
+.marca svg{width:32px;height:32px}
+.marca b{color:var(--azul);font-weight:600}
+.nav nav{margin-left:auto}
+.nav nav a{color:var(--fraco);font-size:14.5px;font-weight:500}
+.nav nav a:hover{color:var(--grafite)}
+main{flex:1;padding:34px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;transition:.18s;border:0;cursor:pointer;font-family:inherit}
+.btn-cta{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(91,79,192,.28)}
+.btn-cta:hover{filter:brightness(1.08)}
+.btn-ghost{border:1.5px solid var(--borda);color:var(--grafite);background:var(--branco)}
+.btn-ghost:hover{border-color:var(--azul);color:var(--azul)}
+.btn-zap{background:#1fa855;color:#fff}
+
+.cartao{position:relative;background:var(--branco);border:1px solid var(--borda);border-radius:20px;box-shadow:var(--sombra);padding:26px 24px 24px;overflow:hidden}
+.cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad)}
+.topo{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.capa{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--escuro);flex:none}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta)}
+h1{font-size:clamp(19px,4.6vw,24px);margin-top:2px}
+.quando{color:var(--fraco);font-size:14px;margin-top:2px}
+.fala{margin:6px 0 20px;padding:14px 16px;border-left:3px solid var(--magenta);background:var(--escuro);border-radius:0 12px 12px 0;color:var(--grafite);font-size:16.5px;line-height:1.6}
+.fala:empty{display:none}
+
+.tocador{display:flex;align-items:center;gap:14px;background:var(--escuro);border:1px solid var(--borda);border-radius:14px;padding:12px 14px}
+.play{width:54px;height:54px;flex:none;border-radius:50%;border:0;cursor:pointer;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center}
+.play svg{width:22px;height:22px}
+.play:disabled{opacity:.5;cursor:default}
+.barra-cx{flex:1;min-width:0}
+.barra{height:6px;border-radius:99px;background:var(--borda);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--grad)}
+.tempos{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fraco);margin-top:6px;font-variant-numeric:tabular-nums}
+.nota{font-size:13px;color:var(--fraco);margin-top:10px}
+
+.depois{display:none;margin-top:18px;padding:16px;border-radius:14px;background:linear-gradient(135deg,rgba(41,168,224,.12),rgba(200,30,130,.12));border:1px solid var(--borda)}
+.depois.ativo{display:block}
+.depois h2{font-size:18px;margin-bottom:6px}
+.depois p{font-size:14.5px;margin-bottom:12px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acoes .btn{flex:1 1 220px}
+.passe{margin-top:26px}
+.passe h2{font-size:15px;color:var(--fraco);font-family:Inter,sans-serif;font-weight:600;margin-bottom:10px}
+.passe .acoes{margin-top:0}
+.passe .btn{flex:1 1 140px;min-height:42px;font-size:14px}
+.aviso{text-align:center;padding:40px 10px;color:var(--fraco)}
+.aviso h1{margin-bottom:8px}
+.oculto{display:none !important}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--escuro);color:var(--grafite);border:1px solid var(--borda);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.ativo{opacity:1}
+footer{background:var(--escuro);padding:22px 0;color:#B9BCC6;font-size:13.5px;margin-top:30px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.foot a{color:#B9BCC6}
+
+/* ---- podio do quiz (14/12/2026) ---- */
+.pod{list-style:none;display:grid;gap:10px;margin:18px 0 4px;padding:0}
+.pod-linha{display:flex;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--borda);border-radius:14px;background:var(--fundo)}
+.pod-pos{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--grad);flex-shrink:0}
+.pod-linha.p1{border-color:var(--magenta)}
+.pod-nome{flex:1;min-width:0;font-weight:600;color:var(--grafite);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-pts{font-weight:700;color:var(--grafite);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pod-vazio{margin:18px 0 4px;padding:22px 18px;border:1px dashed var(--borda);border-radius:14px;text-align:center}
+.pod-vazio b{display:block;font-family:Poppins,Inter,sans-serif;font-size:17px;color:var(--grafite);margin-bottom:4px}
+.hist{margin-top:26px}
+.hist h2{font-size:15px;color:var(--fraco);font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px}
+.hist ul{list-style:none;padding:0;display:grid;gap:6px}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border:1px solid var(--borda);border-radius:12px;font-size:14.5px}
+.hist li span:last-child{font-weight:600;color:var(--grafite);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="marca" href="/fa/dqc/?origem=podio" id="btn-marca">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <circle cx="235" cy="330" r="140" fill="none" stroke="#F1F3F7" stroke-width="32"/>
+        <g transform="rotate(40 235 330)">
+          <rect x="187" y="168" width="96" height="70" fill="#2B2F38"/>
+          <line x1="173" y1="205" x2="173" y2="105" stroke="#F1F3F7" stroke-width="32" stroke-linecap="round"/>
+          <line x1="297" y1="205" x2="297" y2="105" stroke="#F1F3F7" stroke-width="32" stroke-linecap="round"/>
+          <line x1="150" y1="88" x2="320" y2="88" stroke="#F1F3F7" stroke-width="34" stroke-linecap="round"/>
+        </g>
+        <g>
+          <rect x="121" y="295" width="24" height="70"  rx="12" fill="#29A8E0"/>
+          <rect x="155" y="270" width="24" height="120" rx="12" fill="#4A6FD0"/>
+          <rect x="189" y="245" width="24" height="170" rx="12" fill="#5B4FC0"/>
+          <rect x="223" y="225" width="24" height="210" rx="12" fill="#833BAB"/>
+          <rect x="257" y="245" width="24" height="170" rx="12" fill="#A52C96"/>
+          <rect x="291" y="270" width="24" height="120" rx="12" fill="#C81E82"/>
+          <rect x="325" y="295" width="24" height="70"  rx="12" fill="#C81E82"/>
+        </g>
+        <circle cx="398" cy="112" r="14" fill="#5B4FC0"/>
+      </svg>
+      <span>Cortex<b>.</b></span>
+    </a>
+    <nav><a href="/fa/dqc/?origem=podio" id="btn-topo">Pergunte ao DQC</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="erro" class="aviso oculto">
+      <h1>Não deu para carregar o pódio agora</h1>
+      <p>Tente de novo em um minuto. O quiz continua no ar.</p>
+      <div class="acoes" style="justify-content:center"><a class="btn btn-cta" href="/fa/dqc/?origem=podio#quiz" style="flex:0 1 auto">Ir para o quiz do DQC</a></div>
+    </div>
+
+    <div id="conteudo">
+      <div class="cartao">
+        <div class="kicker">Quiz do DQC</div>
+        <h1 id="titulo">Pódio do mês</h1>
+        <p class="nota" id="resumo">Carregando o ranking…</p>
+
+        <ol class="pod oculto" id="pod"></ol>
+        <div class="pod-vazio oculto" id="vazio">
+          <b>O primeiro lugar está vago.</b>
+          <span>Ninguém pontuou ainda neste mês. Quem jogar primeiro assume a liderança.</span>
+        </div>
+        <p class="nota" id="faltam"></p>
+
+        <div class="acoes">
+          <a class="btn btn-cta" id="btn-jogar" href="https://app.equalab.com.br/?fa=dqc&origem=podio">Jogar valendo pontos</a>
+          <a class="btn btn-ghost" id="btn-vitrine" href="/fa/dqc/?origem=podio#quiz">Testar 5 perguntas sem cadastro</a>
+        </div>
+        <p class="nota">O ranking mostra só o apelido que cada pessoa escolheu. Ele zera todo dia 1º. Sem prêmio: é pela honra.</p>
+      </div>
+
+      <div class="hist oculto" id="hist">
+        <h2>Quem já venceu</h2>
+        <ul id="hist-lista"></ul>
+      </div>
+
+      <div class="passe">
+        <h2>Desafie alguém a entrar no pódio</h2>
+        <div class="acoes">
+          <a class="btn btn-zap" id="btn-whats" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+          <button class="btn btn-ghost" id="btn-copiar" type="button">Copiar o link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="ano"></span> eQualab · Quiz feito com o acervo do podcast DQC.</span>
+    <span><a href="/fa/dqc/?origem=podio">Página do DQC</a> · <a href="/termos/">Termos de Uso</a> · <a href="/privacidade/">Privacidade</a></span>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==================== PÓDIO DO QUIZ (14/12/2026) ====================
+   Lê o ranking do mês na rota pública do quiz (sem login) e mostra quem está
+   na frente. Tudo o que vem do servidor entra por textContent, nunca por
+   innerHTML. Só aparece quem fez ponto. */
+(function(){
+  var SLUG = "dqc";
+  var API = "https://receptor-transcricao.onrender.com";
+  var AQUI = "https://equalab.com.br/fa/" + SLUG + "/podio/";
+  var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function evento(tipo, botao){
+    try { fetch(API + "/publico/fa/" + SLUG + "/evento", { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo: tipo, botao: botao || "", origem: "podio" }) }).catch(function(){}); } catch (e) {}
+  }
+  function avisar(txt){
+    var t = $("toast"); t.textContent = txt; t.classList.add("ativo");
+    setTimeout(function(){ t.classList.remove("ativo"); }, 2600);
+  }
+  function nomeMes(m, comAno){
+    var p = String(m || "").split("-"), i = parseInt(p[1], 10) - 1;
+    if (!MESES[i]) return "";
+    return comAno ? MESES[i] + " de " + p[0] : MESES[i];
+  }
+  $("ano").textContent = new Date().getFullYear();
+  evento("clique", "podio_abriu");   /* "clique" e não "pagina": não mistura com as aberturas da página do podcast */
+
+  var texto = "Duvido você entrar no pódio do quiz do DQC este mês: " + AQUI;
+  $("btn-whats").href = "https://wa.me/?text=" + encodeURIComponent(texto);
+  $("btn-whats").addEventListener("click", function(){ evento("clique", "podio_whats"); });
+  $("btn-copiar").addEventListener("click", function(){
+    evento("clique", "podio_copiar");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(AQUI).then(function(){ avisar("Link copiado."); }, function(){ avisar(AQUI); });
+    } else { avisar(AQUI); }
+  });
+  ["btn-jogar", "btn-vitrine", "btn-topo", "btn-marca"].forEach(function(id){
+    var b = $(id); if (b) b.addEventListener("click", function(){ evento("clique", "podio_" + id.replace("btn-", "")); });
+  });
+
+  fetch(API + "/publico/quiz/" + SLUG)
+    .then(function(r){ if (!r.ok) throw new Error("fora"); return r.json(); })
+    .then(function(d){
+      var mes = nomeMes(d.mes, false);
+      if (mes) {
+        $("titulo").textContent = "Pódio de " + mes;
+        document.title = "Pódio de " + mes + " do Quiz do DQC | Cortex";
+      }
+      var lista = (d.podio || []).filter(function(x){ return Number(x.pontos) > 0; });
+      if (lista.length) {
+        var n = Number(d.jogadores) || lista.length;
+        $("resumo").textContent = n === 1 ? "1 pessoa já pontuou neste mês." : n + " pessoas já pontuaram neste mês.";
+        lista.forEach(function(x, i){
+          var li = el("li", "pod-linha p" + (i + 1));
+          li.appendChild(el("span", "pod-pos", (i + 1) + "º"));
+          li.appendChild(el("span", "pod-nome", x.apelido || "Fã do DQC"));
+          li.appendChild(el("span", "pod-pts", Number(x.pontos) + " pts"));
+          $("pod").appendChild(li);
+        });
+        $("pod").classList.remove("oculto");
+      } else {
+        $("resumo").textContent = "O ranking do mês acabou de começar.";
+        $("vazio").classList.remove("oculto");
+      }
+      /* quantos dias faltam para o mês fechar (pelo relógio de quem está vendo) */
+      var p = String(d.mes || "").split("-"), hoje = new Date();
+      if (p.length === 2 && Number(p[0]) === hoje.getFullYear() && Number(p[1]) === hoje.getMonth() + 1) {
+        var faltam = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate() - hoje.getDate();
+        $("faltam").textContent = faltam > 1 ? "Faltam " + faltam + " dias para o ranking de " + mes + " fechar."
+          : (faltam === 1 ? "Falta 1 dia para o ranking de " + mes + " fechar." : "Hoje é o último dia do ranking de " + mes + ".");
+      }
+      /* quem venceu nos meses anteriores (só quem fez ponto) */
+      var teve = false;
+      (d.campeoes || []).forEach(function(c){
+        var top = (c.podio || []).filter(function(x){ return Number(x.pontos) > 0; })[0];
+        var nome = nomeMes(c.mes, true);
+        if (!top || !nome) return;
+        var li = el("li");
+        li.appendChild(el("span", "", nome.charAt(0).toUpperCase() + nome.slice(1)));
+        li.appendChild(el("span", "", (top.apelido || "Fã do DQC") + " · " + Number(top.pontos) + " pts"));
+        $("hist-lista").appendChild(li);
+        teve = true;
+      });
+      if (teve) $("hist").classList.remove("oculto");
+    })
+    .catch(function(){
+      $("conteudo").classList.add("oculto");
+      $("erro").classList.remove("oculto");
+    });
+})();
+</script>
+</body>
+</html>
