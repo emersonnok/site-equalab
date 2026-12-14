@@ -295,5 +295,29 @@ document.querySelectorAll(".vfa-player").forEach(function(b){
   b.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tocar(); } });
 });
 </script>
+<script>
+/* contador (08/12/2026): abertura da pagina e cliques. Sem cookie e sem
+   identificar ninguem. ?origem=xxx no endereco segue para as paginas do fa.
+   Se a chamada falhar, nada acontece. */
+(function(){
+  var PAGINA = "fa";
+  var URL_EV = "https://receptor-transcricao.onrender.com/publico/site/" + PAGINA + "/evento";
+  var origem = "";
+  try { origem = (new URLSearchParams(location.search).get("origem") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); } catch (e) {}
+  function evento(tipo, botao){
+    try { fetch(URL_EV, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo: tipo, botao: botao || "", origem: origem }) }).catch(function(){}); } catch (e) {}
+  }
+  evento("pagina");
+  document.querySelectorAll("a[href]").forEach(function(a){
+    var h = a.getAttribute("href"), m = h.match(/^\/fa\/(?:([a-z0-9-]+)\/)?$/), nome = "";
+    if (a.hasAttribute("data-zap")) nome = "whatsapp";
+    else if (m) { nome = m[1] || "fa"; if (origem) a.href = h + "?origem=" + origem; }
+    else if (h.indexOf("https://app.equalab.com.br") === 0) nome = "entrar";
+    else if (h === "/") nome = "criador";
+    if (nome) a.addEventListener("click", function(){ evento("clique", nome); });
+  });
+})();
+</script>
 </body>
 </html>
