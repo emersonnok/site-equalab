@@ -598,9 +598,9 @@ const API  = "https://receptor-transcricao.onrender.com";
     function mostrar(d){
       res.hidden = false; res.textContent = "";
       const total = Number(d.total || 0), eps = Number(d.episodios || 0);
-      if (!total) { mostrarMsg("Ninguém disse \u00AB" + d.termo + "\u00BB nos episódios do acervo. Tente outra palavra ou um nome."); return; }
+      if (!total) { mostrarMsg("Ninguém disse \u201C" + d.termo + "\u201D nos episódios do acervo. Tente outra palavra ou um nome."); return; }
       const num = el("p", "qv-num");
-      num.appendChild(document.createTextNode("\u00AB" + d.termo + "\u00BB foi dito "));
+      num.appendChild(document.createTextNode("\u201C" + d.termo + "\u201D foi dito "));
       num.appendChild(el("b", "", milhar(total) + (total === 1 ? " vez" : " vezes")));
       num.appendChild(document.createTextNode(" em "));
       num.appendChild(el("b", "", milhar(eps) + (eps === 1 ? " episódio" : " episódios")));
