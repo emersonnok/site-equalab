@@ -200,6 +200,14 @@ footer{background:var(--escuro);padding:32px 0;color:#B9BCC6;font-size:14px;marg
   .vfa-player{width:min(290px,78vw)}
 }
 
+/* ---- Faixa da Retrospectiva 2026 (13/12/2026) ---- */
+.retro-faixa{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 20px;border-radius:14px;border:1px solid var(--borda);background:linear-gradient(90deg,rgba(41,168,224,.10),rgba(91,79,192,.10),rgba(200,30,130,.10));color:var(--texto);font-size:15px}
+.retro-faixa:hover{border-color:var(--azul)}
+.retro-faixa b{color:var(--grafite)}
+.retro-selo{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--magenta);border-radius:999px;padding:3px 10px}
+.retro-seta{margin-left:auto;color:var(--azul);font-weight:600;white-space:nowrap}
+@media(max-width:560px){ .retro-seta{margin-left:0} }
+
 /* ---- Quantas vezes? (13/12/2026): contagem exata, sem cadastro ---- */
 .qv{background:var(--branco);border:1px solid var(--borda);border-radius:22px;padding:30px 34px;position:relative;overflow:hidden}
 .qv::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad)}
@@ -300,6 +308,15 @@ footer{background:var(--escuro);padding:32px 0;color:#B9BCC6;font-size:14px;marg
       <a href="https://app.equalab.com.br/?fa=dqc" class="link-demo" id="btn-demo">Ou faça uma pergunta agora, sem cadastro →</a>
     </div>
   </div>
+</div>
+
+<!-- ===================== RETROSPECTIVA 2026 (13/12/2026) ===================== -->
+<div class="wrap">
+  <a class="retro-faixa" id="btn-retro" href="/fa/dqc/retrospectiva-2026/">
+    <span class="retro-selo">Novo</span>
+    <span><b>Retrospectiva 2026 do DQC.</b> 15 episódios, quase 40 horas de conversa e quem mais falou no ano.</span>
+    <span class="retro-seta">Ver os números →</span>
+  </a>
 </div>
 
 <!-- ===================== QUANTAS VEZES (13/12/2026) =====================
@@ -632,6 +649,8 @@ const API  = "https://receptor-transcricao.onrender.com";
       c.addEventListener("click", function(){ campo.value = c.textContent; contar(c.textContent); });
     });
   })();
+  (function(){ const r = document.getElementById("btn-retro");
+    if (r) r.addEventListener("click", function(){ evento("clique", "retro"); }); })();
   ["btn-topo", "btn-quiz", "btn-testar", "btn-assinar", "btn-demo"].forEach(function(id){
     const b = document.getElementById(id); if (!b) return;
     b.href = APP + "&origem=" + (ORIGEM || "pagina");
